@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Day – Download Your App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+    :root {
+      --bg: #000000;
+      --g1: #161616;
+      --g2: #242424;
+      --g3: #333333;
+      --sep: rgba(255,255,255,0.07);
+      --sep2: rgba(255,255,255,0.11);
+      --orange: #E8571A;
+      --orange-s: rgba(232,87,26,0.13);
+      --orange-b: rgba(232,87,26,0.28);
+      --white: #ffffff;
+      --l1: rgba(255,255,255,0.85);
+      --l2: rgba(255,255,255,0.5);
+      --l3: rgba(255,255,255,0.28);
+    }
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Manrope', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+
+    /* ── Header ── */
+    .badge {
+      display: inline-block;
+      background: var(--orange-s);
+      border: 1px solid var(--orange-b);
+      color: var(--orange);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 56px;
+      letter-spacing: 2px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    h1 span { color: var(--orange); }
+    .subtitle {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--l2);
+      line-height: 1.6;
+      margin-bottom: 36px;
+    }
+
+    /* ── Download Button ── */
+    .download-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      padding: 18px 24px;
+      background: var(--orange);
+      color: #fff;
+      font-family: 'Manrope', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      border-radius: 14px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+      margin-bottom: 12px;
+    }
+    .download-btn:hover { opacity: 0.88; transform: scale(0.99); }
+    .download-btn svg { flex-shrink: 0; }
+    .download-note {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--l3);
+      margin-bottom: 40px;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .divider-line { flex: 1; height: 1px; background: var(--sep2); }
+    .divider-text { font-size: 11px; font-weight: 700; color: var(--l3); text-transform: uppercase; letter-spacing: 1px; white-space: nowrap; }
+
+    /* ── Steps ── */
+    .steps-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--l3);
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      margin-bottom: 14px;
+    }
+
+    .step-card {
+      background: var(--g1);
+      border: 1px solid var(--sep);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--orange-s);
+      border: 1px solid var(--orange-b);
+      color: var(--orange);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .step-body {}
+    .step-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 3px;
+    }
+    .step-desc {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--l2);
+      line-height: 1.55;
+    }
+    .step-desc code {
+      background: var(--g2);
+      border: 1px solid var(--sep2);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-family: monospace;
+      font-size: 11px;
+      color: var(--orange);
+    }
+
+    /* ── Tips card ── */
+    .tip-card {
+      background: var(--g1);
+      border: 1px solid var(--sep);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-top: 32px;
+    }
+    .tip-card-header {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--l3);
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      margin-bottom: 12px;
+    }
+    .tip-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .tip-row:last-child { margin-bottom: 0; }
+    .tip-icon {
+      font-size: 16px;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .tip-text {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--l2);
+      line-height: 1.55;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      margin-top: 48px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--l3);
+      line-height: 1.8;
+    }
+    .footer a { color: var(--orange); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <div class="badge">✓ Payment Confirmed</div>
+
+  <h1>YOUR <span>MY DAY</span><br>APP IS READY</h1>
+  <p class="subtitle">Thank you for your purchase! Tap the button below to open your app, then follow the steps to save it to your home screen.</p>
+
+  <!-- ↓↓ REPLACE THE # BELOW WITH YOUR GITHUB LINK ↓↓ -->
+  <a class="download-btn" href="https://shannonlcraft.github.io/winmaydayos/" target="_blank">
+    <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0 0l-4-4m4 4l4-4"/>
+    </svg>
+    Open My Day App
+  </a>
+  <p class="download-note">Opens in your browser — then follow the steps below to install</p>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-text">How to Save to Your Home Screen</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- iPhone Steps -->
+  <p class="steps-label">📱 On iPhone (Safari)</p>
+
+  <div class="step-card">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <div class="step-title">Tap the Share button</div>
+      <div class="step-desc">In Safari, tap the <code>Share</code> icon at the bottom center of your screen — it looks like a box with an arrow pointing up.</div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <div class="step-title">Scroll down & tap "Add to Home Screen"</div>
+      <div class="step-desc">In the share menu that pops up, scroll down until you see <code>Add to Home Screen</code> and tap it.</div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <div class="step-title">Tap "Add" to confirm</div>
+      <div class="step-desc">A preview will appear. Tap <code>Add</code> in the top right corner. The My Day icon will appear on your home screen like any other app!</div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-num">4</div>
+    <div class="step-body">
+      <div class="step-title">Launch from your home screen</div>
+      <div class="step-desc">Tap the <strong>My Day</strong> icon from your home screen. It opens in full screen — no browser bar — just like a native app.</div>
+    </div>
+  </div>
+
+  <!-- Android Steps -->
+  <br>
+  <p class="steps-label">🤖 On Android (Chrome)</p>
+
+  <div class="step-card">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <div class="step-title">Tap the three-dot menu</div>
+      <div class="step-desc">In Chrome, tap the <code>⋮</code> menu icon in the top right corner of your browser.</div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <div class="step-title">Tap "Add to Home Screen"</div>
+      <div class="step-desc">Select <code>Add to Home Screen</code> from the dropdown menu.</div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <div class="step-title">Confirm & you're done!</div>
+      <div class="step-desc">Tap <code>Add</code> on the prompt that appears. My Day will install on your home screen instantly.</div>
+    </div>
+  </div>
+
+  <!-- Tips -->
+  <div class="tip-card">
+    <div class="tip-card-header">💡 Good to Know</div>
+    <div class="tip-row">
+      <div class="tip-icon">📶</div>
+      <div class="tip-text">My Day works best when you open it from the home screen icon — not the browser. This gives you the full app experience.</div>
+    </div>
+    <div class="tip-row">
+      <div class="tip-icon">🔖</div>
+      <div class="tip-text">Bookmark this page so you can always come back to reinstall the app if you ever get a new phone.</div>
+    </div>
+    <div class="tip-row">
+      <div class="tip-icon">✉️</div>
+      <div class="tip-text">Questions? Reply to your purchase receipt email and we'll get back to you right away.</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    © 2026 My Day · <a href="#">shannoncraft.com</a><br>
+    You purchased lifetime access — this link is yours to keep.
+  </div>
+
+</body>
+</html>
